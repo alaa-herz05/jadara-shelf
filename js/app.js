@@ -1,17 +1,4 @@
-// ============================================================
-//  Jadara Library - app.js
-//  Created By ALAA HIRZALLAH & YOUSEF OBIDAT
-//
-//  How it works:
-//   1. TEXT      -> all interface words in English + Arabic
-//   2. STATE     -> what the page is showing right now
-//   3. LOANS     -> borrow / return / due dates / fines (saved in the browser)
-//   4. HTML      -> functions that build the screens
-//   5. render()  -> draws the correct screen again after any change
-// ============================================================
 
-
-// ---------- 1. TEXT (English / Arabic) ----------
 
 const TEXT = {
   en: {
@@ -30,9 +17,7 @@ const TEXT = {
     borrowedOn: "Borrowed on", due: "Due", fine: "Fine", daysLeft: "days left", daysLate: "days late",
     borrow: "Borrow (14 days)", return: "Return",
     noLoans: "You have no borrowed books.", noMatch: "No books found.",
-    demoNote: "Demo data stored in this browser only. Cloud database comes next.",
-    finePolicy: "Fine: 0.25 JOD per late day (a proposed project rule, not an official university policy).",
-    demoClock: "Demo clock", today: "Today", days: "days", currency: "JOD"
+
   },
   ar: {
     appName: "مكتبة جدارا", otherLang: "English",
@@ -72,19 +57,19 @@ function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
 
-// Everything the screen depends on
+
 const state = {
-  lang: load("jl_lang", "en"),     // "en" or "ar"
-  user: load("jl_user", null),     // { name, id } or null when logged out
-  view: load("jl_view", "grid"),   // "grid" or "list"
-  tab: "catalog",                  // "catalog" or "mine"
-  query: "",                       // search box text
+  lang: load("jl_lang", "en"),     
+  user: load("jl_user", null),     
+  view: load("jl_view", "grid"),   
+  tab: "catalog",                
+  query: "",                     
   onlyAvailable: false,
-  sort: "az",                      // "az" | "za" | "author"
+  sort: "az",                     
   showFilter: false
 };
 
-// Change the state, remember the important parts, and redraw
+
 function update(changes) {
   Object.assign(state, changes);
   save("jl_lang", state.lang);
@@ -93,21 +78,20 @@ function update(changes) {
   render();
 }
 
-const t = key => TEXT[state.lang][key];   // t("borrow") -> text in current language
+const t = key => TEXT[state.lang][key];  
 
-// Make user-typed text safe to put inside HTML
+
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 
-// ---------- 3. LOANS, DATES AND FINES ----------
 
-// A loan looks like: { bookId, userId, borrowedAt, dueAt }
+
 const getLoans = () => load("jl_loans", []);
 const myLoans = () => getLoans().filter(loan => loan.userId === state.user.id);
 const myLoan = book => myLoans().find(loan => loan.bookId === book.id);
 const copiesLeft = book => book.copies - getLoans().filter(loan => loan.bookId === book.id).length;
 
-// "Today" (the demo clock can move it forward to test late fines)
+
 const now = () => Date.now() + load("jl_offset", 0) * DAY;
 const dayStart = ms => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
 
@@ -136,7 +120,6 @@ function setDemoDays(days) {
 }
 
 
-// ---------- 4. LOGIN ----------
 
 function login() {
   const name = document.getElementById("name").value.trim();
@@ -150,9 +133,7 @@ function login() {
 }
 
 
-// ---------- 5. SCREENS (HTML) ----------
 
-// One book card. The same HTML is used for Grid and List - CSS makes the difference.
 function bookCard(book) {
   const { title, author } = book[state.lang];
   const loan = myLoan(book);
@@ -164,7 +145,7 @@ function bookCard(book) {
   if (loan) status = late ? ["od", t("stOverdue")] : ["me", t("stMine")];
   else if (left < 1) status = ["ot", t("stTaken")];
 
-  // small text under the status
+
   let details = `${left} ${t("available")}`;
   if (loan) {
     details = `${t("borrowedOn")}: ${formatDate(loan.borrowedAt)}<br>
@@ -194,7 +175,7 @@ function bookCard(book) {
     </div>`;
 }
 
-// Apply search + filters + sorting
+
 function visibleBooks() {
   const q = state.query.trim().toLowerCase();
   const sortBy = state.sort === "author" ? "author" : "title";
@@ -207,7 +188,7 @@ function visibleBooks() {
     .sort((a, b) => direction * a[state.lang][sortBy].localeCompare(b[state.lang][sortBy], state.lang));
 }
 
-// Draw only the book list (used while typing in the search box)
+
 function renderBooks() {
   const books = visibleBooks();
   const total = state.tab === "catalog" ? BOOKS.length : myLoans().length;
@@ -303,7 +284,7 @@ function mainHTML() {
     </main>`;
 }
 
-// Footer: demo notes + demo clock + credits
+
 function footerHTML() {
   const options = [0, 14, 15, 16, 20, 30].map(days =>
     `<option value="${days}" ${load("jl_offset", 0) === days ? "selected" : ""}>${days ? `+${days} ${t("days")}` : t("today")}</option>`
@@ -319,7 +300,7 @@ function footerHTML() {
 }
 
 
-// ---------- 6. DRAW THE PAGE ----------
+
 
 function render() {
   document.documentElement.lang = state.lang;
