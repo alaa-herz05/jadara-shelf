@@ -143,9 +143,6 @@ const S = {
 };
 
 
-// ==========================================
-// 3. LOCAL STORAGE FUNCTIONS
-// ==========================================
 
 const g = (key, defaultValue) => {
     try {
@@ -161,10 +158,6 @@ const s = (key, value) => {
     } catch (e) {}
 };
 
-
-// ==========================================
-// 4. INITIAL APPLICATION SETTINGS
-// ==========================================
 
 S.lang = g("lang", "en");
 S.user = g("user", null);
@@ -228,10 +221,6 @@ const money = amount =>
     (S.lang === "ar" ? " دينار" : " JOD");
 
 
-// ==========================================
-// 6. LANGUAGE AND INTERFACE SETTINGS
-// ==========================================
-
 function setOff(value) {
     s("off", +value);
     render();
@@ -265,9 +254,6 @@ function setV(view) {
 }
 
 
-// ==========================================
-// 7. BOOK COVER IMAGE HANDLING
-// ==========================================
 
 function nx(element) {
     const i = +element.dataset.i + 1;
@@ -327,9 +313,6 @@ function logout() {
 }
 
 
-// ==========================================
-// 9. BOOK BORROWING
-// ==========================================
 
 function borrow(bookId) {
     if (left(bookId) < 1 || mineOf(bookId)) {
@@ -354,9 +337,6 @@ function borrow(bookId) {
 }
 
 
-// ==========================================
-// 10. BOOK RETURN
-// ==========================================
 
 function ret(bookId) {
     s(
@@ -403,7 +383,7 @@ function item(book, index) {
     }
 
 
-    // Borrowing information
+
 
     const info = mine
         ? `
@@ -423,7 +403,7 @@ function item(book, index) {
         : `${available} ${t("avc")}`;
 
 
-    // Action button
+
 
     const action = mine
         ? `
@@ -486,7 +466,7 @@ function item(book, index) {
     `;
 
 
-    // List View
+
 
     if (S.view === "list") {
         return `
@@ -529,19 +509,13 @@ function item(book, index) {
 }
 
 
-// ==========================================
-// 12. MAIN RENDER FUNCTION
-// ==========================================
+
 
 function render() {
     setLang();
 
     const app = document.getElementById("app");
 
-
-    // --------------------------------------
-    // LOGIN PAGE
-    // --------------------------------------
 
     if (!S.user) {
         const language = S.lang;
@@ -624,9 +598,6 @@ function render() {
     const isCatalog = S.tab === "catalog";
 
 
-    // --------------------------------------
-    // SEARCH, FILTER AND SORT
-    // --------------------------------------
 
     let list = BOOKS.filter(book =>
         (book[1] + book[2])
@@ -646,9 +617,7 @@ function render() {
     );
 
 
-    // --------------------------------------
-    // USER INITIALS
-    // --------------------------------------
+
 
     const initials = S.user.name
         .split(/\s+/)
@@ -658,10 +627,7 @@ function render() {
         .toUpperCase();
 
 
-    // --------------------------------------
-    // FILTER PANEL
-    // --------------------------------------
-
+   
     const filterPanel = S.fo
         ? `
             <div class="fp">
@@ -700,9 +666,6 @@ function render() {
         : "";
 
 
-    // --------------------------------------
-    // MAIN APPLICATION INTERFACE
-    // --------------------------------------
 
     app.innerHTML = `
 
