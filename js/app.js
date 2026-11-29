@@ -15,7 +15,7 @@ const TEXT = {
     borrowedOn: "Borrowed on", due: "Due", fine: "Fine", daysLeft: "days left", daysLate: "days late",
     borrow: "Borrow (14 days)", return: "Return",
     noLoans: "You have no borrowed books.", noMatch: "No books found.",
-
+    currency: "JOD"
   },
   ar: {
     appName: "مكتبة جدارا", otherLang: "English",
@@ -33,19 +33,13 @@ const TEXT = {
     borrowedOn: "تاريخ الاستعارة", due: "موعد الإرجاع", fine: "الغرامة", daysLeft: "يوم متبقي", daysLate: "يوم تأخير",
     borrow: "استعارة (14 يوماً)", return: "إرجاع",
     noLoans: "لا توجد كتب مستعارة.", noMatch: "لا توجد كتب مطابقة.",
-    demoNote: "بيانات تجريبية مخزنة في هذا المتصفح فقط. قاعدة البيانات السحابية في الخطوة القادمة.",
-    finePolicy: "الغرامة: 0.25 دينار لكل يوم تأخير (قاعدة مقترحة للمشروع وليست سياسة رسمية للجامعة).",
-    demoClock: "ساعة العرض التجريبي", today: "اليوم", days: "يوم", currency: "دينار"
+    currency: "دينار"
   }
 };
 
-
-
-
-const DAY = 24 * 60 * 60 * 1000;  
-const LOAN_DAYS = 14;             
-const FINE_PER_DAY = 0.25;       
-
+const DAY = 24 * 60 * 60 * 1000;
+const LOAN_DAYS = 14;
+const FINE_PER_DAY = 0.25;
 
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -55,18 +49,16 @@ function save(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
 }
 
-
 const state = {
-  lang: load("jl_lang", "en"),     
-  user: load("jl_user", null),     
-  view: load("jl_view", "grid"),   
-  tab: "catalog",                
-  query: "",                     
+  lang: load("jl_lang", "en"),
+  user: load("jl_user", null),
+  view: load("jl_view", "grid"),
+  tab: "catalog",
+  query: "",
   onlyAvailable: false,
-  sort: "az",                     
+  sort: "az",
   showFilter: false
 };
-
 
 function update(changes) {
   Object.assign(state, changes);
@@ -76,21 +68,16 @@ function update(changes) {
   render();
 }
 
-const t = key => TEXT[state.lang][key];  
-
+const t = key => TEXT[state.lang][key];
 
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-
-
 
 const getLoans = () => load("jl_loans", []);
 const myLoans = () => getLoans().filter(loan => loan.userId === state.user.id);
 const myLoan = book => myLoans().find(loan => loan.bookId === book.id);
 const copiesLeft = book => book.copies - getLoans().filter(loan => loan.bookId === book.id).length;
 
-
-const now = () => Date.now() + load("jl_offset", 0) * DAY;
+const now = () => Date.now();
 const dayStart = ms => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); };
 
 const daysLeft = loan => Math.round((dayStart(loan.dueAt) - dayStart(now())) / DAY);
@@ -112,13 +99,6 @@ function returnBook(id) {
   render();
 }
 
-function setDemoDays(days) {
-  save("jl_offset", +days);
-  render();
-}
-
-
-
 function login() {
   const name = document.getElementById("name").value.trim();
   const id = document.getElementById("uid").value.trim();
@@ -139,7 +119,6 @@ function bookCard(book) {
   let status = ["av", t("stAvailable")];
   if (loan) status = late ? ["od", t("stOverdue")] : ["me", t("stMine")];
   else if (left < 1) status = ["ot", t("stTaken")];
-
 
   let details = `${left} ${t("available")}`;
   if (loan) {
@@ -170,7 +149,6 @@ function bookCard(book) {
     </div>`;
 }
 
-
 function visibleBooks() {
   const q = state.query.trim().toLowerCase();
   const sortBy = state.sort === "author" ? "author" : "title";
@@ -182,7 +160,6 @@ function visibleBooks() {
     .filter(b => state.tab === "catalog" || myLoan(b))
     .sort((a, b) => direction * a[state.lang][sortBy].localeCompare(b[state.lang][sortBy], state.lang));
 }
-
 
 function renderBooks() {
   const books = visibleBooks();
@@ -279,23 +256,12 @@ function mainHTML() {
     </main>`;
 }
 
-
 function footerHTML() {
-  const options = [0, 14, 15, 16, 20, 30].map(days =>
-    `<option value="${days}" ${load("jl_offset", 0) === days ? "selected" : ""}>${days ? `+${days} ${t("days")}` : t("today")}</option>`
-  ).join("");
-
   return `
     <footer class="footer">
-      <p>${t("demoNote")}</p>
-      <p>${t("finePolicy")}</p>
-      <p>${t("demoClock")}: <select onchange="setDemoDays(this.value)">${options}</select></p>
       <p class="credit">Created By <b>ALAA HIRZALLAH</b> &amp; <b>YOUSEF OBIDAT</b></p>
     </footer>`;
 }
-
-
-
 
 function render() {
   document.documentElement.lang = state.lang;
