@@ -47,6 +47,6 @@ const BOOKS = [
   { id: "b46", copies: 7, cover: "pic46", en: { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams" }, ar: { title: "دليل المسافر إلى المجرة", author: "دوغلاس آدامز" } },
   { id: "b47", copies: 4, cover: "pic47", en: { title: "Rebecca", author: "Daphne du Maurier" }, ar: { title: "ريبيكا", author: "دافني دو مورييه" } },
   { id: "b48", copies: 5, cover: "pic48", en: { title: "The Secret History", author: "Donna Tartt" }, ar: { title: "التاريخ السري", author: "دونا تارت" } },
-  { id: "b49", copies: 4, cover: "pic49", en: { title: "Pachinko", author: "Min Jin Lee" }, ar: { title: "باتشينكو", author: "مين جين لي" } },
-  { id: "b50", copies: 6, cover: "pic50", en: { title: "Piranesi", author: "Susanna Clarke" }, ar: { title: "بيرانيسي", author: "سوزانا كلارك" } }
+  { id: "b49", copies: 4, cover: "pic49", en: { title: "Piranesi", author: "Susanna Clarke" }, ar: { title: "بيرانيسي", author: "سوزانا كلارك" } },
+  { id: "b50", copies: 6, cover: "pic50", en: { title: "Pachinko", author: "Min Jin Lee" }, ar: { title: "باتشينكو", author: "مين جين لي" } }
 ];
