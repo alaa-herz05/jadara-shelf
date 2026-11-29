@@ -1,5 +1,3 @@
-
-
 const TEXT = {
   en: {
     appName: "Jadara Library", otherLang: "عربي",
@@ -42,13 +40,13 @@ const TEXT = {
 };
 
 
-// ---------- 2. STATE + BROWSER STORAGE ----------
 
-const DAY = 24 * 60 * 60 * 1000;   // one day in milliseconds
-const LOAN_DAYS = 14;              // how long a book can be borrowed
-const FINE_PER_DAY = 0.25;         // JOD per late day
 
-// Read / write values in the browser (localStorage)
+const DAY = 24 * 60 * 60 * 1000;  
+const LOAN_DAYS = 14;             
+const FINE_PER_DAY = 0.25;       
+
+
 function load(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
   catch (e) { return fallback; }
@@ -132,15 +130,12 @@ function login() {
   update({ user: { name, id } });
 }
 
-
-
 function bookCard(book) {
   const { title, author } = book[state.lang];
   const loan = myLoan(book);
   const left = copiesLeft(book);
   const late = loan ? daysLate(loan) : 0;
 
-  // status = [css class, text]
   let status = ["av", t("stAvailable")];
   if (loan) status = late ? ["od", t("stOverdue")] : ["me", t("stMine")];
   else if (left < 1) status = ["ot", t("stTaken")];
