@@ -22,17 +22,13 @@ const TEXT = {
     errWrong: "Wrong university ID or password.", errExists: "An account with this ID already exists.",
     errLocked: "Too many failed attempts. Try again in", seconds: "seconds.", errNoCrypto: "This browser cannot protect passwords. Use a modern browser over HTTPS.",
     sessExpired: "You were signed out after 15 minutes of inactivity.",
-    security: "Security", secSub: "Your account and how this site protects your data.",
-    secSession: "Session", secUser: "Signed in as", secSince: "Signed in at", secLast: "Last activity", secAuto: "Auto sign-out after 15 minutes without activity.",
-    secStatus: "Protection status", on: "On", off: "Off",
-    chkHttps: "Secure connection (HTTPS)", chkHash: "Passwords stored as salted PBKDF2 hashes", chkTimeout: "Session timeout (15 min)",
-    chkLock: "Login lock after 5 failed attempts (60 s)", chkEsc: "Text is escaped before display (no script injection)", chkCsp: "Content Security Policy",
-    chkLoans: "Loan records are checked on every read",
-    secRules: "Access rules", rule1: "You can see and return only your own loans.", rule2: "You cannot borrow a book that has no copies left.",
-    rule3: "You can hold one copy of each book at a time.", rule4: "Due dates are fixed at 14 days and cannot be edited.", rule5: "Other students' loans are never shown to you.",
-    secAccount: "Account", curPw: "Current password", newPw: "New password", changePw: "Change password", pwChanged: "Password changed.",
-    errCur: "Current password is wrong.", delAcc: "Delete my account", delConfirm: "Delete your account and all your loans? This cannot be undone.",
-    secLimit: "Limit: this version keeps its data in your browser. A person with access to this browser's developer tools can still edit stored data. Server side rules (Firebase) are needed to stop that completely."
+    security: "Security", curPw: "Current password", newPw: "New password", changePw: "Change password", pwChanged: "Password changed.",
+    errCur: "Current password is wrong.",
+    profilePic: "Profile picture", changePhoto: "Change photo", removePhoto: "Remove photo",
+    errPhoto: "Please choose an image file (PNG, JPG, WEBP or GIF).", photoSaved: "Profile picture updated.",
+    savedNote: "Your account information, including your profile picture, is saved on this site in this browser.",
+    finePolicy: "Fine policy: each book is loaned for 14 days. If a book is returned after its due date, a fine of 0.25 JOD is charged for every late day.",
+    fineWarnA: "Warning: you have", fineWarnB: "overdue book(s). Your current fine is", fineWarnC: "The fine increases by", fineWarnD: "every day until you return them."
   },
   ar: {
     appName: "مكتبة جدارا", otherLang: "English",
@@ -57,17 +53,13 @@ const TEXT = {
     errWrong: "الرقم الجامعي أو كلمة المرور غير صحيحة.", errExists: "يوجد حساب بهذا الرقم الجامعي مسبقاً.",
     errLocked: "محاولات فاشلة كثيرة. حاول مرة أخرى بعد", seconds: "ثانية.", errNoCrypto: "هذا المتصفح لا يستطيع حماية كلمات المرور. استخدم متصفحاً حديثاً عبر HTTPS.",
     sessExpired: "تم تسجيل خروجك بعد 15 دقيقة بدون نشاط.",
-    security: "الأمان", secSub: "حسابك وكيف يحمي الموقع بياناتك.",
-    secSession: "الجلسة", secUser: "مسجّل الدخول باسم", secSince: "وقت الدخول", secLast: "آخر نشاط", secAuto: "خروج تلقائي بعد 15 دقيقة بدون نشاط.",
-    secStatus: "حالة الحماية", on: "مفعّل", off: "غير مفعّل",
-    chkHttps: "اتصال آمن (HTTPS)", chkHash: "كلمات المرور محفوظة كـ PBKDF2 مع salt", chkTimeout: "مهلة الجلسة (15 دقيقة)",
-    chkLock: "قفل الدخول بعد 5 محاولات فاشلة (60 ثانية)", chkEsc: "تُعالَج النصوص قبل عرضها (منع حقن السكربت)", chkCsp: "سياسة أمان المحتوى (CSP)",
-    chkLoans: "يتم فحص سجلات الاستعارة عند كل قراءة",
-    secRules: "قواعد الوصول", rule1: "تستطيع رؤية وإرجاع كتبك أنت فقط.", rule2: "لا يمكن استعارة كتاب نفدت نسخه.",
-    rule3: "يمكنك حمل نسخة واحدة من كل كتاب.", rule4: "مدة الاستعارة 14 يوماً ولا يمكن تعديلها.", rule5: "لا تظهر لك استعارات الطلاب الآخرين.",
-    secAccount: "الحساب", curPw: "كلمة المرور الحالية", newPw: "كلمة المرور الجديدة", changePw: "تغيير كلمة المرور", pwChanged: "تم تغيير كلمة المرور.",
-    errCur: "كلمة المرور الحالية غير صحيحة.", delAcc: "حذف حسابي", delConfirm: "حذف حسابك وكل استعاراتك؟ لا يمكن التراجع.",
-    secLimit: "ملاحظة: هذه النسخة تحفظ بياناتها في متصفحك. من يملك أدوات المطوّر في هذا المتصفح يستطيع تعديل البيانات المخزنة. لمنع ذلك تماماً نحتاج قواعد على الخادم (Firebase)."
+    security: "الأمان", curPw: "كلمة المرور الحالية", newPw: "كلمة المرور الجديدة", changePw: "تغيير كلمة المرور", pwChanged: "تم تغيير كلمة المرور.",
+    errCur: "كلمة المرور الحالية غير صحيحة.",
+    profilePic: "الصورة الشخصية", changePhoto: "تغيير الصورة", removePhoto: "حذف الصورة",
+    errPhoto: "يرجى اختيار ملف صورة (PNG أو JPG أو WEBP أو GIF).", photoSaved: "تم تحديث الصورة الشخصية.",
+    savedNote: "معلومات حسابك، بما فيها صورتك الشخصية، محفوظة على هذا الموقع في هذا المتصفح.",
+    finePolicy: "سياسة الغرامات: مدة استعارة الكتاب 14 يوماً. إذا أُعيد الكتاب بعد موعد الإرجاع تُحتسب غرامة 0.25 دينار عن كل يوم تأخير.",
+    fineWarnA: "تحذير: لديك", fineWarnB: "كتاب متأخر. الغرامة الحالية", fineWarnC: "تزيد الغرامة بمقدار", fineWarnD: "كل يوم حتى تقوم بإرجاعها."
   }
 };
 
@@ -100,6 +92,7 @@ const state = {
   authMode: "signin",
   notice: "",
   secMsg: "",
+  photoMsg: "",
   view: load("jl_view", "grid"),
   tab: "catalog",
   query: "",
@@ -204,11 +197,11 @@ function clearFails(id) {
 }
 
 function startSession(name, id) {
-  update({ user: { name, id, since: now(), lastActive: now() }, tab: "catalog", notice: "", secMsg: "" });
+  update({ user: { name, id, since: now(), lastActive: now() }, tab: "catalog", notice: "", secMsg: "", photoMsg: "" });
 }
 
 function logout(expired) {
-  update({ user: null, tab: "catalog", secMsg: "", authMode: "signin", notice: expired ? t("sessExpired") : "" });
+  update({ user: null, tab: "catalog", secMsg: "", photoMsg: "", authMode: "signin", notice: expired ? t("sessExpired") : "" });
 }
 
 async function login() {
@@ -251,6 +244,48 @@ async function login() {
   startSession(account.name, id);
 }
 
+function photoOf(id) {
+  const photo = (getAccounts()[id] || {}).photo;
+  return typeof photo === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(photo) ? photo : "";
+}
+
+function avatarHTML(big) {
+  const cls = "avatar" + (big ? " big" : "");
+  const photo = photoOf(state.user.id);
+  if (photo) return `<img class="${cls}" src="${photo}" alt="">`;
+  const initials = state.user.name.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+  return `<span class="${cls}">${esc(initials)}</span>`;
+}
+
+function setPhoto(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { update({ photoMsg: "x:" + t("errPhoto") }); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const size = 128, canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const side = Math.min(img.width, img.height);
+    canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+    URL.revokeObjectURL(url);
+    const accounts = getAccounts();
+    if (!accounts[state.user.id]) return;
+    accounts[state.user.id].photo = canvas.toDataURL("image/jpeg", 0.85);
+    save("jl_accounts", accounts);
+    update({ photoMsg: "ok:" + t("photoSaved") });
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); update({ photoMsg: "x:" + t("errPhoto") }); };
+  img.src = url;
+}
+
+function removePhoto() {
+  const accounts = getAccounts();
+  if (accounts[state.user.id]) delete accounts[state.user.id].photo;
+  save("jl_accounts", accounts);
+  update({ photoMsg: "" });
+}
+
 async function changePassword() {
   const cur = document.getElementById("curpw").value;
   const next = document.getElementById("newpw").value;
@@ -264,16 +299,6 @@ async function changePassword() {
   accounts[state.user.id] = { ...account, salt: h.salt, hash: h.hash };
   save("jl_accounts", accounts);
   update({ secMsg: "ok:" + t("pwChanged") });
-}
-
-function deleteAccount() {
-  if (!confirm(t("delConfirm"))) return;
-  const id = state.user.id;
-  const accounts = getAccounts();
-  delete accounts[id];
-  save("jl_accounts", accounts);
-  save("jl_loans", getLoans().filter(loan => loan.userId !== id));
-  logout(false);
 }
 
 // Auto sign-out after inactivity
@@ -372,7 +397,7 @@ function loginHTML() {
           ${signup ? `<label>${t("confirmPw")}</label><input type="password" id="pw2" maxlength="100" autocomplete="new-password" onkeydown="if(event.key==='Enter')login()">` : ""}
           <div class="radios">${radio("en", "English")}${radio("ar", "العربية")}</div>
           <div class="error" id="error"></div>
-          <button class="btn big" onclick="login()">👤 ${signup ? t("signUp") : t("signIn")}</button>
+          <button class="btn big" onclick="login()">${signup ? t("signUp") : t("signIn")}</button>
           <button class="link-btn switch" onclick="update({authMode:'${signup ? "signin" : "signup"}', notice:''})">${signup ? t("haveAcc") : t("noAcc")}</button>
         </div>
       </div>
@@ -380,58 +405,49 @@ function loginHTML() {
 }
 
 function securityHTML() {
-  const fmt = ms => new Date(ms).toLocaleTimeString(state.lang === "ar" ? "ar-JO" : "en-GB");
-  const https = location.protocol === "https:" || location.hostname === "localhost";
-  const cryptoOk = !!(window.crypto && crypto.subtle);
-  const csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
-  const chk = (ok, label) => `<li class="${ok ? "yes" : "no"}"><span>${ok ? "✔" : "✖"}</span> ${label}<em>${ok ? t("on") : t("off")}</em></li>`;
-  const msg = state.secMsg ? `<div class="${state.secMsg.startsWith("ok:") ? "okmsg" : "error"}">${esc(state.secMsg.slice(state.secMsg.indexOf(":") + 1))}</div>` : "";
+  const note = m => m ? `<div class="${m.startsWith("ok:") ? "okmsg" : "error"}">${esc(m.slice(m.indexOf(":") + 1))}</div>` : "";
+  const hasPhoto = !!photoOf(state.user.id);
 
   return `
     <main class="page">
       <h1>${t("security")}</h1>
-      <p class="summary">${t("secSub")}</p>
-      <div class="sec-grid">
-        <section class="sec-card">
-          <h3>${t("secSession")}</h3>
-          <p>${t("secUser")}: <b>${esc(state.user.name)}</b> (${esc(state.user.id)})</p>
-          <p>${t("secSince")}: <b>${fmt(state.user.since || state.user.lastActive)}</b></p>
-          <p>${t("secLast")}: <b>${fmt(state.user.lastActive)}</b></p>
-          <p class="muted">${t("secAuto")}</p>
-        </section>
-        <section class="sec-card">
-          <h3>${t("secStatus")}</h3>
-          <ul class="checks">
-            ${chk(https, t("chkHttps"))}${chk(cryptoOk, t("chkHash"))}${chk(true, t("chkTimeout"))}
-            ${chk(true, t("chkLock"))}${chk(true, t("chkEsc"))}${chk(csp, t("chkCsp"))}${chk(true, t("chkLoans"))}
-          </ul>
-        </section>
-        <section class="sec-card">
-          <h3>${t("secRules")}</h3>
-          <ul class="rules"><li>${t("rule1")}</li><li>${t("rule2")}</li><li>${t("rule3")}</li><li>${t("rule4")}</li><li>${t("rule5")}</li></ul>
-        </section>
-        <section class="sec-card">
-          <h3>${t("secAccount")}</h3>
-          <label class="fl">${t("curPw")}</label><input type="password" id="curpw" maxlength="100" autocomplete="current-password">
-          <label class="fl">${t("newPw")}</label><input type="password" id="newpw" maxlength="100" autocomplete="new-password">
-          ${msg}
-          <div class="row"><button class="btn" onclick="changePassword()">${t("changePw")}</button>
-          <button class="btn red" onclick="deleteAccount()">${t("delAcc")}</button></div>
-        </section>
+      <div class="acct-card">
+        <label class="fl">${t("profilePic")}</label>
+        <div class="photo-row">
+          ${avatarHTML(true)}
+          <div class="photo-actions">
+            <label class="btn out" for="photo">${t("changePhoto")}</label>
+            <input type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/gif" hidden onchange="setPhoto(this)">
+            ${hasPhoto ? `<button class="btn red" onclick="removePhoto()">${t("removePhoto")}</button>` : ""}
+          </div>
+        </div>
+        ${note(state.photoMsg)}
+        <label class="fl">${t("curPw")}</label>
+        <input type="password" id="curpw" maxlength="100" autocomplete="current-password">
+        <label class="fl">${t("newPw")}</label>
+        <input type="password" id="newpw" maxlength="100" autocomplete="new-password">
+        ${note(state.secMsg)}
+        <button class="btn big" onclick="changePassword()">${t("changePw")}</button>
+        <p class="saved">${t("savedNote")}</p>
       </div>
-      <p class="limit">${t("secLimit")}</p>
     </main>`;
+}
+
+function fineBanner(overdue, fines) {
+  const warn = overdue > 0
+    ? `<div class="warn"><b>${t("fineWarnA")} ${overdue} ${t("fineWarnB")} ${money(fines)}.</b> ${t("fineWarnC")} ${money(overdue * FINE_PER_DAY)} ${t("fineWarnD")}</div>`
+    : "";
+  return `${warn}<div class="policy">${t("finePolicy")}</div>`;
 }
 
 function mainHTML() {
   const loans = myLoans();
   const overdue = loans.filter(loan => daysLeft(loan) < 0).length;
   const fines = loans.reduce((sum, loan) => sum + daysLate(loan) * FINE_PER_DAY, 0);
-  const initials = state.user.name.split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const isCatalog = state.tab === "catalog";
 
   const tab = (name, label) => `<button class="tab ${state.tab === name ? "on" : ""}" onclick="update({tab:'${name}'})">${label}</button>`;
-  const viewBtn = (name, icon, label) => `<button class="${state.view === name ? "on" : ""}" onclick="update({view:'${name}'})">${icon} ${label}</button>`;
+  const viewBtn = (name, label) => `<button class="${state.view === name ? "on" : ""}" onclick="update({view:'${name}'})">${label}</button>`;
   const sortOption = (value, label) => `<option value="${value}" ${state.sort === value ? "selected" : ""}>${label}</option>`;
 
   const filterPanel = !state.showFilter ? "" : `
@@ -452,11 +468,11 @@ function mainHTML() {
       <img src="images/logo.png" alt="Jadara Library">
       ${tab("catalog", t("catalog"))}
       ${tab("mine", `${t("mine")} (${loans.length})`)}
-      ${tab("security", "🔒 " + t("security"))}
+      ${tab("security", t("security"))}
       <span class="spacer"></span>
-      <button class="btn out" onclick="update({lang:'${state.lang === "en" ? "ar" : "en"}'})">🌐 ${t("otherLang")}</button>
+      <button class="btn out" onclick="update({lang:'${state.lang === "en" ? "ar" : "en"}'})">${t("otherLang")}</button>
       <div class="user">
-        <span class="avatar">${esc(initials)}</span>
+        ${avatarHTML(false)}
         <div class="who">${esc(state.user.name)}<small>${esc(state.user.id)} · ${t("student")}</small></div>
       </div>
       <button class="btn out" onclick="logout()">${t("signOut")}</button>
@@ -468,14 +484,16 @@ function mainHTML() {
         ${t("borrowedByMe")}: <b>${loans.length}</b> · ${t("overdue")}: <b>${overdue}</b> · ${t("fines")}: <b>${money(fines)}</b>
       </p>
 
+      ${state.tab === "mine" ? fineBanner(overdue, fines) : ""}
+
       <input class="search" placeholder="${t("search")}" value="${esc(state.query)}"
              oninput="state.query = this.value; renderBooks()">
 
       <div class="bar">
         <span id="count"></span>
         <div class="controls">
-          <div class="seg">${viewBtn("grid", "▦", t("grid"))}${viewBtn("list", "☰", t("list"))}</div>
-          <button class="link-btn" onclick="update({showFilter:!state.showFilter})">⇅ ${t("sortFilter")}</button>
+          <div class="seg">${viewBtn("grid", t("grid"))}${viewBtn("list", t("list"))}</div>
+          <button class="link-btn" onclick="update({showFilter:!state.showFilter})">${t("sortFilter")}</button>
         </div>
       </div>
 

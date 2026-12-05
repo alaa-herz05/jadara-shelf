@@ -21,6 +21,7 @@ Open `index.html` in a browser. Data is stored in the browser only (demo).
 - Auto sign-out after 15 minutes of inactivity
 - Loan records are validated on every read (fixed 14 day period, no duplicates, no overbooking)
 - Content Security Policy and no-referrer policy in index.html
-- Security tab shows session info, protection status, access rules, change password and delete account
+- Security tab: change profile picture and change password
+- My Borrowings shows the fine policy, and a warning when a book is overdue
 
 Limit: data still lives in the browser (localStorage). Real server side enforcement needs Firebase Auth and Firestore rules.

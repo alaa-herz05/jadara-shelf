@@ -237,23 +237,25 @@ input, select {
 }
 
 
-/* ---------- 9. SECURITY TAB ---------- */
+/* ---------- 9. SECURITY TAB + FINE NOTICE ---------- */
 .notice { background: #fff4e0; border: 1px solid var(--orange); color: #7a4a00; padding: 8px 10px; font-size: 13px; border-radius: 4px; }
 .okmsg { margin-top: 8px; font-size: 14px; color: var(--green); }
-.login-body .switch { display: block; margin: 14px auto 0; }
-.sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 8px; }
-.sec-card { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; background: #fff; }
-.sec-card h3 { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
-.sec-card p { margin: 6px 0; font-size: 14px; }
-.sec-card .muted { color: var(--muted); font-size: 13px; }
-.checks, .rules { list-style: none; margin: 0; padding: 0; }
-.checks li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.checks li em { margin-inline-start: auto; font-style: normal; font-size: 12px; font-weight: 600; }
-.checks li.yes span, .checks li.yes em { color: var(--green); }
-.checks li.no span, .checks li.no em { color: var(--red); }
-.rules li { padding: 6px 0 6px 18px; position: relative; font-size: 14px; }
-.rules li::before { content: "•"; position: absolute; inset-inline-start: 4px; color: var(--blue); }
-.sec-card .fl { display: block; margin: 10px 0 2px; font-size: 12px; color: var(--blue); }
-.sec-card input[type=password] { width: 100%; padding: 8px 6px; font-size: 15px; border: 0; border-bottom: 1px solid #8aa0b2; background: #f1f5fa; }
-.sec-card .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-.limit { margin-top: 18px; padding: 12px 14px; background: #f6f8fa; border-inline-start: 3px solid var(--orange); font-size: 13px; color: var(--muted); }
+.login-body .switch { display: block; margin: 14px auto 0; font-size: 14px; }
+.avatar { overflow: hidden; object-fit: cover; }
+.avatar.big { width: 72px; height: 72px; font-size: 22px; }
+
+.acct-card { max-width: 380px; margin-top: 12px; padding: 22px 26px 26px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.acct-card .fl { display: block; margin: 16px 0 4px; font-size: 12px; color: var(--blue); }
+.acct-card .fl:first-child { margin-top: 0; }
+.acct-card input[type=password] {
+  width: 100%; padding: 8px 6px; font-size: 16px;
+  border: 0; border-bottom: 1px solid #8aa0b2; border-radius: 0;
+  background: #f1f5fa; color: #111;
+}
+.photo-row { display: flex; align-items: center; gap: 16px; }
+.photo-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.photo-actions .btn { display: inline-block; cursor: pointer; font-size: 14px; padding: 7px 14px; }
+.acct-card .saved { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+
+.policy { margin: 0 0 12px; padding: 10px 14px; background: #fff4e0; border: 1px solid var(--orange); border-radius: 4px; color: #7a4a00; font-size: 14px; }
+.warn { margin: 0 0 10px; padding: 10px 14px; background: #fdeeee; border: 1px solid var(--red); border-radius: 4px; color: var(--red); font-size: 14px; }
