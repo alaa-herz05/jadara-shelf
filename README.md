@@ -1,7 +1,6 @@
 # Jadara Library (jadara-shelf)
 
 Library borrowing website for Jadara University students: browse books, borrow for 14 days, track due dates and late fines (0.25 JOD/day).
-Grid / List view, English / Arabic (book titles and authors are translated too).
 
 Created By ALAA HIRZALLAH & YOUSEF OBIDAT
 
@@ -12,7 +11,6 @@ Created By ALAA HIRZALLAH & YOUSEF OBIDAT
 - `css/style.css` - styling (grid + list cards, login, footer)
 - `covers/`     - book cover images
 
-Open `index.html` in a browser. Data is stored in the browser only (demo).
 
 ## Security tab
 
@@ -24,4 +22,3 @@ Open `index.html` in a browser. Data is stored in the browser only (demo).
 - Security tab: change profile picture and change password
 - My Borrowings shows the fine policy, and a warning when a book is overdue
 
-Limit: data still lives in the browser (localStorage). Real server side enforcement needs Firebase Auth and Firestore rules.
