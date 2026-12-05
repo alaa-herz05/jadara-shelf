@@ -13,3 +13,14 @@ Created By ALAA HIRZALLAH & YOUSEF OBIDAT
 - `covers/`     - book cover images
 
 Open `index.html` in a browser. Data is stored in the browser only (demo).
+
+## Security tab
+
+- Sign up and login with a password (PBKDF2-SHA256, random salt, 150,000 iterations)
+- Login lock for 60 seconds after 5 failed attempts
+- Auto sign-out after 15 minutes of inactivity
+- Loan records are validated on every read (fixed 14 day period, no duplicates, no overbooking)
+- Content Security Policy and no-referrer policy in index.html
+- Security tab shows session info, protection status, access rules, change password and delete account
+
+Limit: data still lives in the browser (localStorage). Real server side enforcement needs Firebase Auth and Firestore rules.
