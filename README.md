@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="Jadara University logo" width="150">
 </p>
 
-<h1 align="center">Jadara Library</h1>
+<h1 align="center">Jadara Shelf</h1>
 
 <p align="center">
   A bilingual library borrowing website for Jadara University students.<br>
